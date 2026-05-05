@@ -1,0 +1,167 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "my.app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/hr/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "my.app.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "my.app.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "updateGroupId": "$auto"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "my.app.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true,
+        "clearControlAggregation": true
+      },
+      "routes": [
+        {
+          "name": "RouteLogin",
+          "pattern": "",
+          "target": "TargetLogin"
+        },
+        {
+          "name": "RouteHome",
+          "pattern": "home",
+          "target": "TargetHome"
+        },
+        {
+          "name": "RouteProfile",
+          "pattern": "profile",
+          "target": "TargetProfile"
+        },
+        {
+          "name": "RouteNews",
+          "pattern": "company-news",
+          "target": "TargetNews"
+        },
+        {
+          "name": "RouteTasks",
+          "pattern": "my-tasks",
+          "target": "TargetTasks"
+        },
+        {
+          "name": "RouteHRDashboard",
+          "pattern": "dashboard",
+          "target": "TargetHRDashboard"
+        },
+        {
+          "name": "RouteHRAbsence",
+          "pattern": "absence-requests",
+          "target": "TargetHRAbsence"
+        },
+        {
+          "name": "RouteApplyLeave",
+          "pattern": "apply-leave",
+          "target": "TargetApplyLeave"
+        },
+        {
+          "name": "RouteEmployeeList",
+          "pattern": "employees",
+          "target": "TargetEmployeeList"
+        },
+        {
+          "name": "RouteAddNewEmployee",
+          "pattern": "add-employee",
+          "target": "TargetAddNewEmployee"
+        }
+      ],
+      "targets": {
+        "TargetLogin": {
+          "viewName": "Login"
+        },
+        "TargetHome": {
+          "viewName": "Home"
+        },
+        "TargetProfile": {
+          "viewName": "Profile"
+        },
+        "TargetNews": {
+          "viewName": "News"
+        },
+        "TargetTasks": {
+          "viewName": "Tasks"
+        },
+        "TargetHRDashboard": {
+          "viewName": "HRDashboard"
+        },
+        "TargetHRAbsence": {
+          "viewName": "HRAbsence"
+        },
+        "TargetApplyLeave": {
+          "viewName": "ApplyLeave"
+        },
+        "TargetEmployeeList": {
+          "viewName": "EmployeeList"
+        },
+        "TargetAddNewEmployee": {
+          "viewName": "AddEmployee"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<mvc:View 
+    controllerName="my.app.controller.Tasks" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m">
+    <Page title="My Team Tasks" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <List headerText="Pending Tasks" class="sapUiSmallMargin">
+                <StandardListItem title="Submit Weekly Timesheet" description="Deadline: Friday" icon="sap-icon://customer-and-contacts" info="High" infoState="Error" />
+                <StandardListItem title="Complete Safety Training" description="Due in 2 days" icon="sap-icon://learning-assistant" info="Medium" infoState="Warning" />
+                <StandardListItem title="Approve Team Expenses" description="3 items pending" icon="sap-icon://expense-report" info="Pending" />
+                <StandardListItem title="Update Project Status" description="Project Flexso 2.0" icon="sap-icon://activity-items" info="Low" infoState="Success" />
+                <StandardListItem title="Client Meeting Preparation" description="Meeting at 2:00 PM" icon="sap-icon://meeting-contact" info="Today" />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

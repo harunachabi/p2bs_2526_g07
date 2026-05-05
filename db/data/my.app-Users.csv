@@ -1,0 +1,3 @@
+ID,username,password,role,employee_ID
+EM-001,admin,admin123,HR,EM-001
+EM-002,employee,pass123,Employee,EM-002

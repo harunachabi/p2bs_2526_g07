@@ -1,0 +1,63 @@
+<mvc:View
+    controllerName="my.app.controller.HRDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    
+    <Page title="HR Management Dashboard">
+        <headerContent>
+            <Button icon="sap-icon://log" tooltip="Logout" press="onLogout" />
+        </headerContent>
+
+        <content>
+            <VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
+                <Title text="WELCOME TO TEAM FLEXSO APP" titleStyle="H2" class="sapUiMediumMarginTop" />
+                <Text text="Choose the service you need below" class="sapUiSmallMarginBottom" />
+                
+                <FlexBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="sapUiLargeMargin">
+                    
+                    <GenericTile 
+                        header="Employee List" 
+                        subheader="Manage employees" 
+                        press="onNavToEmployees" 
+                        class="sapUiMediumMargin">
+                        <TileContent>
+                            <ImageContent src="sap-icon://group" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile 
+                        header="Register Employee" 
+                        subheader="AddNewEmployee" 
+                        press="onOpenAddDialog" 
+                        class="sapUiMediumMargin">
+                        <TileContent>
+                            <ImageContent src="sap-icon://add-employee" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile 
+                        header="Apply for Leave" 
+                        subheader="Submit leave requests" 
+                        press="onNavToApplyLeave" 
+                        class="sapUiMediumMargin">
+                        <TileContent>
+                            <ImageContent src="sap-icon://create-leave-request" />
+                        </TileContent>
+                    </GenericTile>
+                    
+                    <GenericTile 
+                        header="Absence Requests" 
+                        subheader="Approvals" 
+                        press="onGoToAbsence" 
+                        class="sapUiMediumMargin">
+                        <TileContent>
+                            <ImageContent src="sap-icon://flight" />
+                        </TileContent>
+                    </GenericTile>
+
+                </FlexBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

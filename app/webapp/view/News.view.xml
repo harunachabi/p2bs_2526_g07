@@ -1,0 +1,35 @@
+<mvc:View 
+    controllerName="my.app.controller.News" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+    <Page title="Company News &amp; Updates" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <List headerText="Latest from Flexso" class="sapUiSmallMargin">
+                <FeedListItem
+                    sender="HR Department"
+                    icon="sap-icon://hr-approval"
+                    senderActive="false"
+                    info="Announcement"
+                    timestamp="May 4, 2026"
+                    text="Kindly remember to submit your leave requests before the end of the week for the upcoming holiday season." />
+                
+                <FeedListItem
+                    sender="IT Support"
+                    icon="sap-icon://it-instance"
+                    senderActive="false"
+                    info="System Update"
+                    timestamp="May 2, 2026"
+                    text="The HR Portal will be undergoing maintenance this Saturday from 10:00 PM to 2:00 AM." />
+
+                <FeedListItem
+                    sender="Flexso Management"
+                    icon="sap-icon://BusinessSuiteInAppSymbols/icon-out-of-office"
+                    senderActive="false"
+                    info="Event"
+                    timestamp="April 28, 2026"
+                    text="Join us for the virtual Team Building session next Friday! Check your email for the link." />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

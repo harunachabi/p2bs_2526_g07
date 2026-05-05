@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="my.app.controller.EmployeeList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+    <Page title="Employee Management" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ScrollContainer width="100%" horizontal="true" vertical="false">
+                
+               <Input 
+    value="{name}" 
+    liveChange=".onNameChange" 
+    valueStateText="!" /> 
+                <Table 
+                    id="employeeTable" 
+                    items="{path: '/Employees', parameters: {$expand: 'dept'}}" 
+                    width="100rem" 
+                    fixedLayout="true"
+                    class="sapUiSizeCompact">
+                    
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Employee List" />
+                            <ToolbarSpacer />
+                            <Button icon="sap-icon://add" text="Register" press=".onAddEmployee" type="Emphasized" />
+                            <Button icon="sap-icon://refresh" press=".onRefresh" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="6rem"><Text text="ID" /></Column>
+                        <Column width="20rem"><Text text="Full Name" /></Column>
+                        <Column width="20rem"><Text text="Email" /></Column>
+                        <Column width="15rem"><Text text="Department" /></Column>
+                        <Column width="8rem" hAlign="Center"><Text text="Action" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{ID}" />
+                                
+                                <Input 
+                                    value="{name}" 
+                                    width="100%" 
+                                    liveChange=".onNameChange" 
+                                    valueStateText="Jina haliwezi kuwa tupu!" />
+
+                                <Input value="{email}" width="100%" />
+                                
+                                <Text text="{dept/name}" /> 
+                                
+                                <Button 
+                                    icon="sap-icon://delete" 
+                                    type="Reject" 
+                                    press=".onDeleteEmployee" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </ScrollContainer>
+        </content>
+    </Page>
+</mvc:View>

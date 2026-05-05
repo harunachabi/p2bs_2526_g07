@@ -1,0 +1,138 @@
+/* =========================================
+   1. BACKGROUND YA PAGE (LOGIN & HOME)
+   ========================================= */
+.flexsoBackground {
+    background: linear-gradient(145deg, #001f3f 0%, #003366 100%) !important;
+}
+
+.flexsoBackground .sapMPageScroll {
+    background: transparent !important;
+}
+
+/* =========================================
+   2. LOGIN CARD STYLES
+   ========================================= */
+.loginCard {
+    background-color: #ffffff !important;
+    border-radius: 24px !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4) !important;
+    border-top: 10px solid #FF8C00 !important;
+    padding: 3rem 2rem !important;
+}
+
+.logoBorder {
+    border: 4px solid #003366 !important;
+    background-color: #f4f4f4 !important;
+}
+
+.appTitle {
+    color: #003366 !important;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+}
+
+.subtitle {
+    color: #666666 !important;
+    font-style: italic !important;
+}
+
+/* =========================================
+   3. INPUTS & BUTTONS
+   ========================================= */
+.customInput .sapMInputBaseInner {
+    border-radius: 8px !important;
+    height: 45px !important;
+    border: 1px solid #dddddd !important;
+}
+
+.loginButtonStyle.sapMBtn .sapMBtnInner {
+    background-color: #003366 !important;
+    background-image: none !important;
+    border: none !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.loginButtonStyle.sapMBtn .sapMBtnText {
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+}
+
+/* =========================================
+   4. HOME PAGE - DASHBOARD STYLES
+   ========================================= */
+
+/* Banner ya Karibu */
+.welcomeBanner {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    padding: 20px;
+    border-left: 6px solid #FF8C00; 
+    border-radius: 8px;
+}
+
+/* Style ya Jumla ya Tiles zote */
+.tileStyle {
+    width: 180px !important;
+    height: 160px !important;
+    background-color: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    transition: transform 0.2s ease-in-out !important;
+}
+
+.tileStyle:hover {
+    transform: translateY(-5px) !important;
+}
+
+/* =========================================
+   5. LEAVE REQUESTS TILE (BLUE)
+   ========================================= */
+.leaveTileStyle {
+    background-color: #0070b4 !important; 
+}
+
+.leaveTileStyle .sapMGTTitle, 
+.leaveTileStyle .sapMGTSubTitle,
+.leaveTileStyle .sapUiIcon {
+    color: white !important;
+}
+
+.leaveTileStyle:hover {
+    background-color: #005a91 !important;
+}
+
+/* =========================================
+   6. TEAM TASKS TILE (ORANGE) - MPYA!
+   ========================================= */
+.tasksTileStyle {
+    background-color: #FF8C00 !important; /* Orange ya Flexso */
+}
+
+.tasksTileStyle .sapMGTTitle, 
+.tasksTileStyle .sapMGTSubTitle,
+.tasksTileStyle .sapUiIcon {
+    color: white !important;
+}
+
+.tasksTileStyle:hover {
+    background-color: #e67e00 !important;
+}
+
+/* =========================================
+   7. FOOTER & LINKS
+   ========================================= */
+.resetLink.sapMLnk {
+    color: #FF8C00 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.footerText.sapMText {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.85rem !important;
+}

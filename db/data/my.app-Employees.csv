@@ -1,0 +1,4 @@
+ID,name,email,phone,dept_ID
+EM-01,John Doe,john@example.com,0711000111,HR-DEPT
+EM-02,Jane Boss,jane@example.com,0711222333,IT-DEPT
+EM-001,Admin User,admin@company.com,0711444555,HR-DEPT

@@ -1,0 +1,74 @@
+<mvc:View
+    controllerName="my.app.controller.EmployeeDetail"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form">
+    
+    <Page
+        id="employeeDetailPage"
+        title="Employee Profile"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+        
+        <content>
+            <uxap:ObjectPageLayout id="ObjectPageLayout">
+                <uxap:headerTitle>
+                    <uxap:ObjectPageHeader
+                        objectTitle="{name}"
+                        objectSubtitle="Emp ID: {ID}">
+                    </uxap:ObjectPageHeader>
+                </uxap:headerTitle>
+
+                <uxap:headerContent>
+                    <layout:HorizontalLayout allowWrapping="true">
+                        <ObjectAttribute title="Email" text="{email}" />
+                        <ObjectAttribute title="PhoneNo" text="{phone}" />
+                        <ObjectAttribute title="DeptName" text="{dept/name}" />
+                    </layout:HorizontalLayout>
+                </uxap:headerContent>
+
+                <uxap:sections>
+                    <uxap:ObjectPageSection title="General Information">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+                                <uxap:blocks>
+                                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                                        <f:content>
+                                            <Label text="FName" />
+                                            <Input value="{name}" placeholder="Enter first name"/>
+                                            
+                                            <Label text="Emp ID" />
+                                            <Input value="{ID}" editable="false" /> 
+                                            
+                                            <Label text="Email" />
+                                            <Input value="{email}" type="Email" />
+
+                                            <Label text="PhoneNo" />
+                                            <Input value="{phone}" type="Tel" placeholder="+255..." />
+                                            
+                                            <Label text="DeptName" />
+                                            <Input value="{dept/name}" editable="false" />
+                                            
+                                            <Label text="Update Dept ID" />
+                                            <Input value="{dept_ID}" placeholder="e.g. HR-001" />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button text="Save Changes" type="Emphasized" press=".onSave" icon="sap-icon://save" />
+                <Button text="Cancel" press=".onNavBack" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

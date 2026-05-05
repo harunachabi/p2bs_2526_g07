@@ -1,0 +1,10 @@
+POST http://localhost:4004/odata/v4/hr/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "12345"
+}
+
+### GET all Absence Requests
+GET http://localhost:4004/odata/v4/hr/AbsenceRequests

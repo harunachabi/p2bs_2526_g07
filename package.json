@@ -1,0 +1,12 @@
+{
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite"
+      }
+    }
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3"
+  }
+}

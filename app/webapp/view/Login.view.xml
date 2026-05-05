@@ -1,0 +1,60 @@
+<mvc:View 
+    controllerName="my.app.controller.Login" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="loginPage" showHeader="false" class="flexsoBackground">
+        <content>
+            <VBox alignItems="Center" justifyContent="Center" height="100%">
+                
+                <!-- Main Login Card -->
+                <VBox class="loginCard sapUiContentPadding" width="400px" alignItems="Center">
+                    
+                    <!-- Hapa ndipo tumeweka Logo yako mpya -->
+                    <Image 
+                        src="img/flexso.jpg" 
+                        width="200px" 
+                        class="sapUiMediumMarginBottom" />
+                    
+                    <Title text="FLEXSO TEAM APP" level="H1" class="appTitle" />
+                    <Text text="Secure Enterprise Access" class="sapUiSmallMarginBottom subtitle" />
+                    
+                    <VBox width="100%" class="sapUiLargeMarginTop">
+                        <Label text="Username" labelFor="user" />
+                        <Input 
+                            id="user" 
+                            placeholder="Enter username..." 
+                            class="sapUiSmallMarginBottom customInput" 
+                            submit="onLogin" />
+
+                        <Label text="Password" labelFor="pwd" />
+                        <Input 
+                            id="pwd" 
+                            type="Password" 
+                            placeholder="Enter password..." 
+                            class="sapUiSmallMarginBottom customInput" 
+                            submit="onLogin" />
+                    </VBox>
+
+                    <Button 
+                        id="loginBtn"
+                        text="LOGIN" 
+                        type="Emphasized" 
+                        width="100%" 
+                        press="onLogin" 
+                        class="loginButtonStyle sapUiMediumMarginTop" />
+                    
+                    <Link 
+                        text="Trouble logging in? Reset here" 
+                        press="onResetPassword" 
+                        class="sapUiLargeMarginTop resetLink" />
+                        
+                </VBox>
+                
+                <Text text="© 2026 Flexso Team Solutions" class="footerText sapUiLargeMarginTop" />
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

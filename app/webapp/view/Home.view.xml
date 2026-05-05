@@ -1,0 +1,66 @@
+<mvc:View 
+    controllerName="my.app.controller.Home" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    displayBlock="true">
+    <Page id="homePage" title="Flexso Team Dashboard" showHeader="true">
+        <headerContent>
+            <Button icon="sap-icon://log" text="Logout" press="onLogout" type="Transparent" />
+        </headerContent>
+        <content>
+            <VBox class="sapUiSmallMargin">
+                
+                <!-- Welcome Banner -->
+                <HBox alignItems="Center" justifyContent="SpaceBetween" class="welcomeBanner sapUiMediumMarginBottom">
+                    <VBox>
+                        <Title text="Welcome back, Flexso Member!" level="H2" />
+                        <Text text="Here is what's happening with your team today." />
+                    </VBox>
+                    <Image src="img/flexso-logo.png" width="100px" />
+                </HBox>
+
+                <!-- Dashboard Tiles Area -->
+                <FlexBox wrap="Wrap" justifyContent="Center" alignItems="Center">
+                    
+                    <!-- 1. My Profile -->
+                    <GenericTile class="sapUiTinyMargin tileStyle" header="My Profile" subheader="Personal Details" press="onNavToProfile">
+                        <TileContent>
+                            <ImageContent src="sap-icon://employee"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <!-- 2. Team Tasks - Sasa ina rangi ya Orange (tasksTileStyle) -->
+                    <GenericTile 
+                        class="sapUiTinyMargin tileStyle tasksTileStyle" 
+                        header="Team Tasks" 
+                        subheader="5 Pending" 
+                        press="onNavToTasks">
+                        <TileContent>
+                            <ImageContent src="sap-icon://task"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <!-- 3. Leave Requests - Ina rangi ya Bluu (leaveTileStyle) -->
+                    <GenericTile 
+                        class="sapUiTinyMargin tileStyle leaveTileStyle" 
+                        header="Leave Requests" 
+                        subheader="Apply for Leave" 
+                        press="onNavToTime"> 
+                        <TileContent>
+                            <ImageContent src="sap-icon://customer-and-contacts"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <!-- 4. Company News -->
+                    <GenericTile class="sapUiTinyMargin tileStyle" header="Company News" subheader="Latest Updates" press="onNavToNews">
+                        <TileContent>
+                            <ImageContent src="sap-icon://message-popup"/>
+                        </TileContent>
+                    </GenericTile>
+
+                </FlexBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

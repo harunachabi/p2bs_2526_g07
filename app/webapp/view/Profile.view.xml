@@ -1,0 +1,40 @@
+<mvc:View 
+    controllerName="my.app.controller.Profile" 
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns="sap.m" 
+    xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap">
+    <Page title="My Personal Details" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <uxap:ObjectPageLayout>
+                <uxap:headerTitle>
+                    <uxap:ObjectPageHeader objectTitle="Employee Profile" objectSubtitle="View and manage your information" />
+                </uxap:headerTitle>
+
+                <uxap:sections>
+                    <uxap:ObjectPageSection title="General Information">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection>
+                                <f:SimpleForm editable="false" layout="ResponsiveGridLayout">
+                                    <f:content>
+                                        <Label text="Full Name" />
+                                        <Text text="John Doe" /> <!-- Hapa baadaye tutavuta kutoka OData -->
+                                        
+                                        <Label text="Job Title" />
+                                        <Text text="Software Developer" />
+                                        
+                                        <Label text="Department" />
+                                        <Text text="IT Department" />
+                                        
+                                        <Label text="Email" />
+                                        <Text text="john.doe@flexso.com" />
+                                    </f:content>
+                                </f:SimpleForm>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+        </content>
+    </Page>
+</mvc:View>
