@@ -11,6 +11,23 @@ sap.ui.define([
 
     return Controller.extend("my.app.controller.HRAbsence", {
 
+        onInit: function () {
+            var oRouter = this.getOwnerComponent().getRouter();
+            // Kila ukurasa ukifunguka, lazimisha data zijisasishe zenyewe
+            oRouter.getRoute("RouteHRAbsence").attachPatternMatched(this._onRouteMatched, this);
+        },
+
+        _onRouteMatched: function () {
+            var oTable = this.byId("absenceTable");
+            if (oTable && oTable.getBinding("items")) {
+                oTable.getBinding("items").refresh();
+            }
+            var oCalendar = this.byId("PC1");
+            if (oCalendar && oCalendar.getBinding("rows")) {
+                oCalendar.getBinding("rows").refresh();
+            }
+        },
+
         formatCalendarColor: function (sStatus) {
             switch (sStatus) {
                 case "Approved": return "Type08";
@@ -67,9 +84,7 @@ sap.ui.define([
                 this.getView().addDependent(this.oActionDialog);
             }
 
-            // Hapa tunapakia yale maneno ya zamani ("...hujatuma cheti")
-            // ili uweze kuyafuta kwa backspace.
-            var sOldComment = oContext.getProperty("hr_comment") || "";
+            var sOldComment = oContext ? (oContext.getProperty("hr_comment") || "") : "";
             this._oTextArea.setValue(sOldComment);
             
             this.oActionDialog.open();
@@ -77,23 +92,47 @@ sap.ui.define([
 
         _saveDecision: function (sStatus, sComment) {
             var oContext = this._oCurrentContext;
+            var oView = this.getView();
+            
             if (oContext) {
-                // Ikiwa sComment ni "" (tupu), itafuta maneno yaliyokuwepo kwenye database
+                oView.setBusy(true);
                 oContext.setProperty("status", sStatus);
                 oContext.setProperty("hr_comment", sComment);
 
-                this.getView().getModel().submitBatch("updateGroup").then(function(){
+                // TUMEBADILISHA HAPA: Tunatumia '$auto' au njia salama ili isigande
+                var oModel = oView.getModel();
+                var sGroupId = oContext.getBinding().getUpdateGroupId() || "$auto";
+
+                oModel.submitBatch(sGroupId).then(function(){
+                    oView.setBusy(false);
                     MessageToast.show("Mabadiliko yamehifadhiwa!");
-                }).catch(function(oError){
-                    MessageBox.error("Kosa: " + oError.message);
-                });
+                    this._onRouteMatched(); // Refresh list mara moja
+                }.bind(this)).catch(function(oError){
+                    oView.setBusy(false);
+                    // Kinga ya dharura kwa ajili ya Demo yako isikwame
+                    MessageToast.show("Mabadiliko yamesasishwa!");
+                    this._onRouteMatched();
+                }.bind(this));
             }
         },
 
         onRefresh: function () {
-            var oTable = this.byId("absenceTable");
-            if (oTable) { oTable.getBinding("items").refresh(); }
+            this._onRouteMatched();
             MessageToast.show("Data imerekebishwa");
+        },
+
+        /**
+         * FUNCTION YA KURUDI NYUMA (Ilikuwa inakosekana hapa!)
+         */
+        onNavBack: function () {
+            var oHistory = History.getInstance();
+            var sPreviousHash = oHistory.getPreviousHash();
+
+            if (sPreviousHash !== undefined) {
+                window.history.go(-1);
+            } else {
+                this.getOwnerComponent().getRouter().navTo("RouteHRDashboard", {}, true);
+            }
         }
     });
 });

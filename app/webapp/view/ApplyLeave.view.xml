@@ -2,74 +2,85 @@
     controllerName="my.app.controller.ApplyLeave" 
     xmlns:mvc="sap.ui.core.mvc" 
     xmlns="sap.m" 
-    xmlns:u="sap.ui.unified"
     xmlns:f="sap.ui.layout.form"
     xmlns:core="sap.ui.core">
     
-    <Page title="Request Leave" showNavButton="true" navButtonPress=".onNavBack">
+    <Page title="Flexso - Employee Absence &amp; Leave Registration" showNavButton="true" navButtonPress=".onNavBack">
         <content>
-            <VBox class="sapUiSmallMargin">
-                <f:SimpleForm title="Request form" editable="true" layout="ResponsiveGridLayout">
-                    <f:content>
-                        <Label text="Select Employee" required="true" />
-                        <Select id="employeeSelect" items="{path: '/Employees'}" width="100%">
-                            <items>
-                                <core:Item key="{ID}" text="{name} ({ID})" />
-                            </items>
-                        </Select>
-
-                        <Label text="Leave Type" required="true" />
-                        <Select id="leaveType" change=".onTypeChange" width="100%">
-                            <items>
-                                <core:Item key="Annual" text="Annual Leave" />
-                                <core:Item key="Sickness" text="Sick Leave" />
-                            </items>
-                        </Select>
-
-                        <Label text="Start Date" required="true" />
-                        <DatePicker id="start" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" />
-
-                        <Label text="End Date" required="true" />
-                        <DatePicker id="end" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" />
-
-                        <Label id="labelCert" text="Upload Doctor's Certificate" visible="false" />
-                        <u:FileUploader 
-                            id="fileUploader" 
-                            visible="false"
-                            fileType="pdf,jpg,png" />
-
-                        <Button 
-                            text="SUBMIT REQUEST" 
-                            type="Emphasized" 
-                            press=".onSubmit" 
-                            class="sapUiSmallMarginTop" />
-                    </f:content>
-                </f:SimpleForm>
-
-                <Toolbar height="3rem" /> <Table id="leaveTable" items="{/AbsenceRequests}" headerText="My Leave Requests History">
+            <VBox class="sapUiMediumMargin">
+                
+                <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                    <VBox>
+                        <Title text="Absence &amp; Leave Requests History" level="H2" titleStyle="H2" />
+                        <Text text="Persona Perspective: Self-Management Availability" class="sapUiTinyMarginTop" />
+                    </VBox>
+                    <Button text="Refresh List" icon="sap-icon://refresh" type="Ghost" press=".onRefresh" />
+                </HBox>
+                
+                <Table id="leaveTable" 
+                       items="{path: '/AbsenceRequests', parameters: {$expand: 'employee'}}" 
+                       headerText="All Registered Team Absences" 
+                       class="sapUiContentPadding">
                     <columns>
-                        <Column><Text text="Type" /></Column>
+                        <Column><Text text="Employee Name" /></Column>
+                        <Column><Text text="Absence Type" /></Column>
                         <Column><Text text="Start Date" /></Column>
                         <Column><Text text="End Date" /></Column>
+                        <Column><Text text="Reason / Comment" /></Column>
                         <Column hAlign="End"><Text text="Status" /></Column>
                     </columns>
                     <items>
                         <ColumnListItem>
                             <cells>
+                                <Text text="{employee/name}" />
                                 <Text text="{type}" />
-                                <Text text="{startDate}" />
-                                <Text text="{endDate}" />
-                                
-                                <ObjectStatus 
-                                    text="{status}" 
-                                    state="{
-                                        path: 'status',
-                                        formatter: '.formatStatusColor'
-                                    }" />
+                                <Text text="{path: 'startDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}" />
+                                <Text text="{path: 'endDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy'}}" />
+                                <Text text="{hr_comment}" class="sapUiTinyMarginTop" />
+                                <ObjectStatus text="{status}" 
+                                              state="{path: 'status', formatter: '.formatStatusState'}" />
                             </cells>
                         </ColumnListItem>
                     </items>
                 </Table>
+                
+                <Panel headerText="Register New Absence / Sick Leave" expandable="true" expanded="true" class="sapUiMediumMarginTop">
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4" columnsL="1" columnsM="1">
+                        <f:content>
+                            <Label text="Select Employee" required="true" />
+                            <Select id="employeeSelect" 
+                                    items="{path: '/Employees'}" 
+                                    width="100%">
+                                <items>
+                                    <core:Item key="{ID}" text="{name} ({ID})" />
+                                </items>
+                            </Select>
+
+                            <Label text="Absence Type" required="true" />
+                            <Select id="leaveTypeSelect" width="100%">
+                                <items>
+                                    <core:Item key="Annual Leave" text="Annual Leave (Vacation)" />
+                                    <core:Item key="Sick Leave" text="Sick Leave (Illness)" />
+                                    <core:Item key="Compassionate Leave" text="Compassionate Leave" />
+                                    <core:Item key="Personal Leave" text="Personal Leave" />
+                                </items>
+                            </Select>
+                            
+                            <Label text="Start Date" required="true" />
+                            <DatePicker id="startDatePicker" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" />
+                            
+                            <Label text="End Date" required="true" />
+                            <DatePicker id="endDatePicker" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" />
+                            
+                            <Label text="Comment / Notes" />
+                            <TextArea id="commentTextArea" placeholder="Enter reason or additional notes here (e.g., Doctor's certificate attached)..." rows="3" width="100%" />
+                            
+                            <Label />
+                            <Button text="Submit Absence Request" type="Emphasized" press=".onSubmitLeaveRequest" class="sapUiTinyMarginTop" />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+
             </VBox>
         </content>
     </Page>

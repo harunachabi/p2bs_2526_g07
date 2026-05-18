@@ -11,6 +11,7 @@
         "uri": "/odata/v4/hr/",
         "type": "OData",
         "settings": {
+          "annotations": [],
           "odataVersion": "4.0"
         }
       }
@@ -37,7 +38,8 @@
         "sap.m": {},
         "sap.ui.core": {},
         "sap.f": {},
-        "sap.ui.layout": {}
+        "sap.ui.layout": {},
+        "sap.ui.unified": {}
       }
     },
     "contentDensities": {
@@ -45,19 +47,20 @@
       "cozy": true
     },
     "models": {
-      "i18n": {
-        "type": "sap.ui.model.resource.ResourceModel",
-        "settings": {
-          "bundleName": "my.app.i18n.i18n"
-        }
-      },
       "": {
         "dataSource": "mainService",
+        "preload": true,
         "settings": {
           "synchronizationMode": "None",
           "operationMode": "Server",
           "autoExpandSelect": true,
-          "updateGroupId": "$auto"
+          "earlyRequests": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "my.app.i18n.i18n"
         }
       }
     },
@@ -90,28 +93,18 @@
           "target": "TargetHome"
         },
         {
-          "name": "RouteProfile",
-          "pattern": "profile",
-          "target": "TargetProfile"
-        },
-        {
-          "name": "RouteNews",
-          "pattern": "company-news",
-          "target": "TargetNews"
-        },
-        {
-          "name": "RouteTasks",
-          "pattern": "my-tasks",
-          "target": "TargetTasks"
+          "name": "RouteEmployeeDetailView",
+          "pattern": "employee-detail",
+          "target": "TargetEmployeeDetailView"
         },
         {
           "name": "RouteHRDashboard",
-          "pattern": "dashboard",
+          "pattern": "hr-dashboard",
           "target": "TargetHRDashboard"
         },
         {
           "name": "RouteHRAbsence",
-          "pattern": "absence-requests",
+          "pattern": "hr-absence",
           "target": "TargetHRAbsence"
         },
         {
@@ -121,13 +114,18 @@
         },
         {
           "name": "RouteEmployeeList",
-          "pattern": "employees",
+          "pattern": "employee-list",
           "target": "TargetEmployeeList"
         },
         {
-          "name": "RouteAddNewEmployee",
-          "pattern": "add-employee",
-          "target": "TargetAddNewEmployee"
+          "name": "RouteRegisterEmployee",
+          "pattern": "register-employee",
+          "target": "TargetRegisterEmployee"
+        },
+        {
+          "name": "RouteProjectAllocation",
+          "pattern": "project-allocation",
+          "target": "TargetProjectAllocation"
         }
       ],
       "targets": {
@@ -137,14 +135,8 @@
         "TargetHome": {
           "viewName": "Home"
         },
-        "TargetProfile": {
-          "viewName": "Profile"
-        },
-        "TargetNews": {
-          "viewName": "News"
-        },
-        "TargetTasks": {
-          "viewName": "Tasks"
+        "TargetEmployeeDetailView": {
+          "viewName": "EmployeeDetailView"
         },
         "TargetHRDashboard": {
           "viewName": "HRDashboard"
@@ -158,8 +150,11 @@
         "TargetEmployeeList": {
           "viewName": "EmployeeList"
         },
-        "TargetAddNewEmployee": {
+        "TargetRegisterEmployee": {
           "viewName": "AddEmployee"
+        },
+        "TargetProjectAllocation": {
+          "viewName": "ProjectAllocation"
         }
       }
     }

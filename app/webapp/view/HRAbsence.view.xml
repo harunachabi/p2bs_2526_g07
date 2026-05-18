@@ -6,9 +6,8 @@
     
     <Page title="HR Absence Management" showNavButton="true" navButtonPress=".onNavBack">
         <content>
-            <IconTabBar id="idIconTabBar" select=".onFilterSelect" class="sapUiResponsiveContentPadding">
+            <IconTabBar id="idIconTabBar" class="sapUiResponsiveContentPadding">
                 <items>
-                    <!-- TAB 1: CALENDAR -->
                     <IconTabFilter icon="sap-icon://calendar" text="Calendar View" key="Calendar">
                         <PlanningCalendar
                             id="PC1"
@@ -33,7 +32,6 @@
                         </PlanningCalendar>
                     </IconTabFilter>
 
-                    <!-- TAB 2: TABLE (Hapa ndipo Comment itakaa) -->
                     <IconTabFilter icon="sap-icon://table-view" text="Requests List" key="Table">
                         <Table 
                             id="absenceTable" 
@@ -42,7 +40,7 @@
                             
                             <headerToolbar>
                                 <OverflowToolbar>
-                                    <Title text="Leave Request" />
+                                    <Title text="Leave Requests Registry" />
                                     <ToolbarSpacer />
                                     <Button icon="sap-icon://refresh" press=".onRefresh" />
                                 </OverflowToolbar>
@@ -51,23 +49,21 @@
                             <columns>
                                 <Column><Text text="Employee" /></Column>
                                 <Column><Text text="Type Leave" /></Column>
+                                <Column><Text text="Start Date" /></Column>
+                                <Column><Text text="End Date (Anarudi Lini)" /></Column>
                                 <Column><Text text="Status" /></Column>
-                                <Column minScreenWidth="Tablet" demandPopin="true">
-                                    <Text text="Comments HR" />
-                                </Column>
+                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Comments HR" /></Column>
                                 <Column hAlign="End"><Text text="Action" /></Column>
                             </columns>
 
                             <items>
                                 <ColumnListItem>
                                     <cells>
-                                        <ObjectIdentifier title="{employee/name}" text="{employee/ID}" />
-                                        <Text text="{type}" />
-                                        <ObjectStatus 
+                                        <ObjectIdentifier title="{employee/name}" text="ID: {employee_ID}" />
+                                        <Text text="{type}" /> <Text text="{startDate}" /> <Text text="{endDate}" /> <ObjectStatus 
                                             text="{status}" 
                                             state="{path: 'status', formatter: '.formatStatusState'}" />
                                         
-                                        <!-- Hapa ndipo maneno yanatokea -->
                                         <Text text="{hr_comment}" /> 
                                         
                                         <HBox justifyContent="End">

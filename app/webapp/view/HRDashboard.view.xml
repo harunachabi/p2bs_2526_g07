@@ -3,60 +3,101 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    
-    <Page title="HR Management Dashboard">
+    <Page id="dashboardPage" title="Flexso HR Admin">
         <headerContent>
-            <Button icon="sap-icon://log" tooltip="Logout" press="onLogout" />
+            <Button id="logoutBtn" text="Log Out" type="Transparent" press=".onLogout" />
         </headerContent>
-
         <content>
-            <VBox alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">
-                <Title text="WELCOME TO TEAM FLEXSO APP" titleStyle="H2" class="sapUiMediumMarginTop" />
-                <Text text="Choose the service you need below" class="sapUiSmallMarginBottom" />
+            <VBox id="mainLayout" class="sapUiMediumMargin">
                 
-                <FlexBox alignItems="Center" justifyContent="Center" wrap="Wrap" class="sapUiLargeMargin">
+                <HBox id="headerBox" alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                    <VBox id="titleBox">
+                        <Title id="mainTitle" text="HR and Operations Control Center" level="H1" titleStyle="H1" />
+                        <Text id="subTitle" text="Real-time personnel overview, resource assignments, and availability logs." />
+                    </VBox>
+                    <SearchField id="globalSearchField" width="300px" placeholder="Search..." search=".onGlobalSearch" liveChange=".onGlobalSearch" />
+                </HBox>
+
+                <FlexBox id="tilesFlexBox" wrap="Wrap" class="sapUiSmallMarginTopBottom">
                     
-                    <GenericTile 
-                        header="Employee List" 
-                        subheader="Manage employees" 
-                        press="onNavToEmployees" 
-                        class="sapUiMediumMargin">
-                        <TileContent>
-                            <ImageContent src="sap-icon://group" />
+                    <GenericTile id="tileEmp" header="Employee Directory" subheader="Manage Profiles" press=".onNavToEmployees" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <TileContent id="tcEmp">
+                            <content>
+                                <ImageContent id="icEmp" src="sap-icon://employee" />
+                            </content>
                         </TileContent>
                     </GenericTile>
 
-                    <GenericTile 
-                        header="Register Employee" 
-                        subheader="AddNewEmployee" 
-                        press="onOpenAddDialog" 
-                        class="sapUiMediumMargin">
-                        <TileContent>
-                            <ImageContent src="sap-icon://add-employee" />
+                    <GenericTile id="tileAbs" header="Absence and Leave" subheader="Review Approvals" press=".onNavToHRAbsence" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <TileContent id="tcAbs">
+                            <content>
+                                <ImageContent id="icAbs" src="sap-icon://appointment-2" />
+                            </content>
                         </TileContent>
                     </GenericTile>
 
-                    <GenericTile 
-                        header="Apply for Leave" 
-                        subheader="Submit leave requests" 
-                        press="onNavToApplyLeave" 
-                        class="sapUiMediumMargin">
-                        <TileContent>
-                            <ImageContent src="sap-icon://create-leave-request" />
+                    <GenericTile id="tileProj" header="Project Allocation" subheader="Team Planning" press=".onNavToProjectAllocation" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <TileContent id="tcProj">
+                            <content>
+                                <ImageContent id="icProj" src="sap-icon://functional-location" />
+                            </content>
                         </TileContent>
                     </GenericTile>
-                    
-                    <GenericTile 
-                        header="Absence Requests" 
-                        subheader="Approvals" 
-                        press="onGoToAbsence" 
-                        class="sapUiMediumMargin">
-                        <TileContent>
-                            <ImageContent src="sap-icon://flight" />
+
+                    <GenericTile id="tileReg" header="Register Resource" subheader="Onboard Employee" press=".onOpenAddDialog" class="sapUiSmallMarginBottom">
+                        <TileContent id="tcReg">
+                            <content>
+                                <ImageContent id="icReg" src="sap-icon://add-employee" />
+                            </content>
                         </TileContent>
                     </GenericTile>
 
                 </FlexBox>
+
+                <FlexBox id="tablesFlexBox" wrap="Wrap" justifyContent="SpaceBetween" class="sapUiMediumMarginTop">
+                    
+                    <VBox id="leaveTableContainer" class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                        <Title id="leaveTitle" text="Pending Leave Requests" level="H3" class="sapUiSmallMarginBottom" />
+                        <Table id="criticalLeaveTable" items="{path: '/LeaveRequests'}">
+                            <columns>
+                                <Column id="colL1"><Text text="Resource" /></Column>
+                                <Column id="colL2"><Text text="Type" /></Column>
+                                <Column id="colL3"><Text text="Status" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="cliLeave" type="Navigation" press=".onNavToHRAbsence">
+                                    <cells>
+                                        <Text id="txtL1" text="{employeeName}" />
+                                        <Text id="txtL2" text="{leaveType}" />
+                                        <ObjectStatus id="osLeave" text="{status}" state="Warning" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+
+                    <VBox id="projectTableContainer" class="sapUiSmallMarginBottom">
+                        <Title id="projectTitle" text="Operational Projects Matrix" level="H3" class="sapUiSmallMarginBottom" />
+                        <Table id="projectTable" items="{path: '/Projects'}">
+                            <columns>
+                                <Column id="colP1"><Text text="Project Scope" /></Column>
+                                <Column id="colP2"><Text text="Timeline Target" /></Column>
+                                <Column id="colP3"><Text text="Health Index" /></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="cliProj">
+                                    <cells>
+                                        <Text id="txtP1" text="{projectName}" />
+                                        <Text id="txtP2" text="{endDate}" />
+                                        <ObjectStatus id="osProj" text="{status}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </VBox>
+
+                </FlexBox>
+
             </VBox>
         </content>
     </Page>

@@ -1,0 +1,4 @@
+ID,employee_ID,type,startDate,endDate,status,calendarColor
+ABS-01,EM-01,Annual Leave,2026-05-15,2026-05-20,Approved,5
+ABS-02,EM-03,Sick Leave,2026-05-12,2026-05-13,Approved,1
+ABS-03,EM-02,Maternity,2026-06-01,2026-08-30,Pending,3

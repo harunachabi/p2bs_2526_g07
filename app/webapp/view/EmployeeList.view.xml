@@ -5,60 +5,49 @@
     
     <Page title="Employee Management" showNavButton="true" navButtonPress=".onNavBack">
         <content>
-            <ScrollContainer width="100%" horizontal="true" vertical="false">
+            <Table 
+                id="employeeTable" 
+                items="{path: '/Employees'}" 
+                width="100%" 
+                fixedLayout="false"
+                class="sapUiSizeCompact sapUiSmallMarginTop">
                 
-               <Input 
-    value="{name}" 
-    liveChange=".onNameChange" 
-    valueStateText="!" /> 
-                <Table 
-                    id="employeeTable" 
-                    items="{path: '/Employees', parameters: {$expand: 'dept'}}" 
-                    width="100rem" 
-                    fixedLayout="true"
-                    class="sapUiSizeCompact">
-                    
-                    <headerToolbar>
-                        <OverflowToolbar>
-                            <Title text="Employee List" />
-                            <ToolbarSpacer />
-                            <Button icon="sap-icon://add" text="Register" press=".onAddEmployee" type="Emphasized" />
-                            <Button icon="sap-icon://refresh" press=".onRefresh" />
-                        </OverflowToolbar>
-                    </headerToolbar>
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Flexso App - Employee Directory" />
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://add" text="Register" press=".onAddEmployee" type="Emphasized" />
+                        <Button icon="sap-icon://refresh" press=".onRefresh" />
+                    </OverflowToolbar>
+                </headerToolbar>
 
-                    <columns>
-                        <Column width="6rem"><Text text="ID" /></Column>
-                        <Column width="20rem"><Text text="Full Name" /></Column>
-                        <Column width="20rem"><Text text="Email" /></Column>
-                        <Column width="15rem"><Text text="Department" /></Column>
-                        <Column width="8rem" hAlign="Center"><Text text="Action" /></Column>
-                    </columns>
+                <columns>
+                    <Column width="15%"><Text text="ID" /></Column>
+                    <Column width="30%"><Text text="Full Name" /></Column>
+                    <Column width="25%"><Text text="Email" /></Column>
+                    <Column width="20%"><Text text="System Role (Persona)" /></Column>
+                    <Column width="10%" hAlign="Center"><Text text="Action" /></Column>
+                </columns>
 
-                    <items>
-                        <ColumnListItem>
-                            <cells>
-                                <Text text="{ID}" />
-                                
-                                <Input 
-                                    value="{name}" 
-                                    width="100%" 
-                                    liveChange=".onNameChange" 
-                                    valueStateText="Jina haliwezi kuwa tupu!" />
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{ID}" />
+                            
+                            <Text text="{name}" />
 
-                                <Input value="{email}" width="100%" />
-                                
-                                <Text text="{dept/name}" /> 
-                                
-                                <Button 
-                                    icon="sap-icon://delete" 
-                                    type="Reject" 
-                                    press=".onDeleteEmployee" />
-                            </cells>
-                        </ColumnListItem>
-                    </items>
-                </Table>
-            </ScrollContainer>
+                            <Text text="{email}" />
+                            
+                            <ObjectStatus text="{role}" state="Success" /> 
+                            
+                            <Button 
+                                icon="sap-icon://delete" 
+                                type="Reject" 
+                                press=".onDeleteEmployee" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
         </content>
     </Page>
 </mvc:View>

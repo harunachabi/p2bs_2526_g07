@@ -4,36 +4,35 @@
     xmlns="sap.m"
     xmlns:f="sap.ui.layout.form"
     xmlns:core="sap.ui.core">
-    <Page title="Add Employee" showNavButton="true" navButtonPress="onNavBack">
+    
+    <Page title="Flexso App - Register Team Member" showNavButton="true" navButtonPress=".onNavBack">
         <content>
             <VBox class="sapUiSmallMargin">
                 <f:SimpleForm 
+                    id="newEmployeeForm"
                     editable="true" 
                     layout="ResponsiveGridLayout"
-                    title="Employee Information"
-                    labelSpanL="3"
-                    labelSpanM="3"
-                    emptySpanL="4"
-                    emptySpanM="4"
-                    columnsL="1"
-                    columnsM="1">
+                    title="Employee Profile Setup"
+                    labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4" columnsL="1" columnsM="1">
                     <f:content>
                         
-                        <Label text="Employee ID" required="true" />
-                        <Input id="empId" placeholder="Example: EM-101" />
+                        <Label text="Employee ID / Code" required="true" />
+                        <Input id="empId" value="{ID}" placeholder="e.g., FX-201" />
 
                         <Label text="Full Name" required="true" />
-                        <Input id="empName" placeholder="Enter full name" />
+                        <Input id="empName" value="{name}" placeholder="Enter first and last name" />
 
-                        <Label text="Email (Email)" required="true" />
-                        <Input id="empEmail" type="Email" placeholder="example@company.com" />
+                        <Label text="Email Address" required="true" />
+                        <Input id="empEmail" type="Email" value="{email}" placeholder="username@flexso.com" />
 
                         <Label text="Phone Number" />
-                        <Input id="empPhone" type="Tel" placeholder="07XXXXXXXX" />
+                        <Input id="empPhone" type="Tel" value="{phone}" placeholder="07XXXXXXXX" />
 
-                        <Label text="Department(Department)" required="true" />
-                        <Select id="empDept" items="{/Departments}">
-                            <core:Item key="{ID}" text="{name}" />
+                        <Label text="System Role (Persona)" required="true" />
+                        <Select id="empRole" selectedKey="{role}">
+                            <core:Item key="Software Developer" text="Software Developer (Team Member)" />
+                            <core:Item key="Project Manager" text="Project Manager / Team Lead" />
+                            <core:Item key="HR Officer" text="HR / Planning Officer" />
                         </Select>
                         
                     </f:content>
@@ -43,8 +42,8 @@
         <footer>
             <OverflowToolbar>
                 <ToolbarSpacer />
-                <Button text="Reject" type="Reject" press="onNavBack" />
-                <Button id="saveButton" text="Save" press="onSaveEmployee" type="Accept" icon="sap-icon://save" />
+                <Button text="Cancel" type="Reject" press=".onNavBack" />
+                <Button id="saveButton" text="Save and Deploy" press=".onSaveEmployee" type="Accept" icon="sap-icon://save" />
             </OverflowToolbar>
         </footer>
     </Page>

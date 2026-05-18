@@ -5,54 +5,51 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("my.app.controller.Home", {
-        
+
         onInit: function () {
-            // Inapakia dashboard
+            // Ukurasa wa nyumbani umefunguka vyema
         },
 
         /**
-         * Inampeleka mfanyakazi kwenye taarifa zake binafsi
+         * 1. My Profile Tile
          */
         onNavToProfile: function () {
-            var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("RouteProfile");
-            MessageToast.show("Opening My Profile...");
+            // Inampeleka mfanyakazi kwenye ukurasa wake wa taarifa binafsi
+            this.getOwnerComponent().getRouter().navTo("RouteEmployeeDetailView");
         },
 
         /**
-         * MPYA: Inafungua sehemu ya Team Tasks (Kazi za timu)
+         * 2. Team Tasks Tile
          */
         onNavToTasks: function () {
-            var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("RouteTasks");
-            MessageToast.show("Opening your tasks...");
+            // Inampeleka kuona kalenda ya timu au orodha ya majukumu
+            this.getOwnerComponent().getRouter().navTo("RouteHRAbsence");
         },
 
         /**
-         * Inampeleka mtumiaji kwenye fomu ya kuomba ruhusa
+         * 3. Leave Requests Tile
          */
         onNavToTime: function () {
-            var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("RouteApplyLeave");
-            MessageToast.show("Opening Leave Request form...");
+            // Inampeleka kwenye fomu ya kuomba likizo
+            this.getOwnerComponent().getRouter().navTo("RouteApplyLeave");
         },
 
         /**
-         * Inafungua habari za kampuni (Latest Updates)
+         * 4. Company News / Company View Tile
          */
         onNavToNews: function () {
-            var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("RouteNews");
-            MessageToast.show("Loading Flexso News...");
+            // Inampeleka kwenye orodha kuu ya wafanyakazi wote wa kampuni
+            this.getOwnerComponent().getRouter().navTo("RouteEmployeeList");
         },
 
         /**
-         * Logout: Inarudisha mtumiaji mlangoni
+         * 5. Logout Button Logic
          */
         onLogout: function () {
-            var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.navTo("RouteLogin");
-            MessageToast.show("Logged out successfully");
+            MessageToast.show("Logging out...");
+            // Inamrudisha mtumiaji kwenye geti kuu la Login
+            this.getOwnerComponent().getRouter().navTo("RouteLogin");
         }
+
     });
 });

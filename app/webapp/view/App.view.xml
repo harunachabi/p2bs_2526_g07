@@ -1,9 +1,8 @@
 <mvc:View
     controllerName="my.app.controller.App"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m"
-    displayBlock="true">
-    
+    displayBlock="true"
+    xmlns="sap.m">
     <Shell id="shell">
         <App id="app" />
     </Shell>

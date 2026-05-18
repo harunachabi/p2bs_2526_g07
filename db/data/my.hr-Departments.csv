@@ -1,3 +1,6 @@
 ID,name
-1,IT Department
-2,HR Department
+HR-DEPT,Human Resources
+IT-DEPT,Information Technology
+FIN-DEPT,Finance
+BUS-DEPT,Business Development
+PROC-DEPT,Procurement

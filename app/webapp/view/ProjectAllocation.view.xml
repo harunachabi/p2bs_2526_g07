@@ -1,0 +1,75 @@
+<mvc:View
+    controllerName="my.app.controller.ProjectAllocation"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Flexso - Project Allocation &amp; Team Planning" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                    <VBox>
+                        <Title text="Project Resource Assignments Overview" level="H2" titleStyle="H2" />
+                        <Text text="Persona Perspective: Sprint and Resource Planning" class="sapUiTinyMarginTop" />
+                    </VBox>
+                    <Button text="Refresh Allocations" icon="sap-icon://refresh" type="Ghost" press=".onRefresh" />
+                </HBox>
+
+                <Table id="allocationTable"
+                       items="{path: '/ProjectAssignments', parameters: {$expand: 'employee,project'}}"
+                       headerText="Current Team Deployments"
+                       class="sapUiContentPadding">
+                    <columns>
+                        <Column><Text text="Employee Name" /></Column>
+                        <Column><Text text="Assigned Project" /></Column>
+                        <Column><Text text="Project Role" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{employee/name}" />
+                                <Text text="{project/projectName}" />
+                                <ObjectStatus text="{role}" state="Information" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <Panel headerText="Assign Resource to Project" expandable="true" expanded="true" class="sapUiMediumMarginTop">
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanL="3" labelSpanM="3" emptySpanL="4" emptySpanM="4">
+
+                        <Label text="Select Employee" required="true" />
+                        <Select id="allocEmployeeSelect" items="{path: '/Employees'}" width="100%">
+                            <items>
+                                <core:Item key="{ID}" text="{name} ({ID})" />
+                            </items>
+                        </Select>
+
+                        <Label text="Select Project" required="true" />
+                        <Select id="allocProjectSelect" items="{path: '/Projects'}" width="100%">
+                            <items>
+                                <core:Item key="{ID}" text="{projectName}" />
+                            </items>
+                        </Select>
+
+                        <Label text="Project Role" required="true" />
+                        <Select id="allocRoleSelect" width="100%">
+                            <items>
+                                <core:Item key="Developer" text="Software Developer" />
+                                <core:Item key="Tester" text="Quality Assurance / Tester" />
+                                <core:Item key="Lead" text="Technical/Sprint Lead" />
+                            </items>
+                        </Select>
+
+                        <Label />
+                        <Button text="Assign to Project" type="Emphasized" press=".onAssignProject" class="sapUiTinyMarginTop" />
+
+                    </f:SimpleForm>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
